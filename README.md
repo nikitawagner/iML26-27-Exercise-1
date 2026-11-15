@@ -87,12 +87,29 @@ linter and formatter. A configuration is already included in `pyproject.toml`:
 - **Mandatory:** replace the [AI statement](#ai-statement) below with your own, stating how you
   used AI tools (or that you did not use any).
 
+## Approach and reproducability
+
+We measure tree complexity as log₂(number of leaves) + mean leaf depth. 
+For random forests we avg the tree scores and add the number of trees in the foreest - 1.
+
+We compared comlexity with predictive performance across datasets and tree depths. We visualized the trees to explore an interpretability threshold.
+
+To reproduce the epxeriment, 
+- install graphviz
+- run uv sync
+- uv run python scripts/run_experiment.py from repo root
+
+- Everything is saved under results/
+
 ## AI statement
 
-> **Mandatory.** Replace this example with your own: which AI tools you used, for what, and how you
-> checked their output (or that you used none).
+We all used Codex.
+The Repo was set up with it. It also implemented the necessary code after we internally discussed what we want to do. 
+It helped us test different ideas by implementing the ideas in code and using pyhtons visualization tools. We evaluated those and general model results.
+We checked the output of codex by always reading and understanding the code that it produced and also promted it to restructure the code when necessary.
 
-*Example:* I created this repository with Claude Code (Claude Opus 5.5). After clarifying the scope
-with it, it generated the code, tests and README based on my own projects as style references. I
-reviewed and edited the result and checked that it runs. I take full responsibility for and
-ownership of the content of this repository.
+In general we also used codex for research tasks. We first brainstormed and then asked codex to find scientific papers so that we could see if we jsut redid someones idea.
+It helped us summarizing those papers and getting a better picture of different approaches. We then decided on one metric that we were not able to find on the internet 1:1.
+
+Codex was especially helpful in creating nice visuals that helped us understand outputs.
+
